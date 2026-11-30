@@ -37,7 +37,9 @@ $coreReady = false;
 $recent = [];
 
 try {
-    $coreReady = is_file(__DIR__.'/../Accounting/lib/posting_api.php');
+    // Core module folder is "ERP Core" after the rename, "Accounting" before it.
+    $coreReady = is_file(__DIR__.'/../ERP Core/lib/posting_api.php')
+        || is_file(__DIR__.'/../Accounting/lib/posting_api.php');
 
     $kpis['invoicesPending'] = (int) accounting_query($gibbonAccountingPDO,
         "SELECT COUNT(*) FROM gibbonFinanceInvoice fi
