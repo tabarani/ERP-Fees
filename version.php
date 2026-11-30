@@ -18,3 +18,6 @@
  * Requires: Accounting core module with lib/posting_api.php (PR #30) and
  * Gibbon's Finance module.
  */
+
+$moduleVersion = '1.0.1';
+$coreVersion = '';

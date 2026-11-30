@@ -11,7 +11,7 @@ $description = 'Fee billing: map Finance fee categories to revenue accounts and 
 $entryURL = 'dashboard.php';
 $type = 'Additional';
 $category = 'Accounting';
-$version = '1.0.0';
+$version = '1.0.1';
 $author = 'NBS / Mustafa';
 $url = 'https://nbs.edu.mr';
 
