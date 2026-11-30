@@ -93,7 +93,7 @@ if (isActionAccessible($guid, $connection2, '/modules/ERP Fees/sync.php') == FAL
     // Falls back to a single default-revenue (4000) line.
     $feesync_invoice_credit_lines = function (PDO $pdo, int $invoiceID, float $amount) {
         $lines = accounting_query($pdo,
-            "SELECT COALESCE(m.revenueCoaID, 0) AS coaID, SUM(fif.amount) AS total
+            "SELECT COALESCE(m.revenueCoaID, 0) AS coaID, SUM(fif.fee) AS total
              FROM gibbonFinanceInvoiceFee fif
              LEFT JOIN gibbonFinanceFee ff ON ff.gibbonFinanceFeeID = fif.gibbonFinanceFeeID
              LEFT JOIN gibbonAccountingMapFeeCategory m ON m.gibbonFinanceFeeCategoryID = ff.gibbonFinanceFeeCategoryID
