@@ -19,5 +19,5 @@
  * Gibbon's Finance module.
  */
 
-$moduleVersion = '1.0.1';
+$moduleVersion = '1.0.2';
 $coreVersion = '';
