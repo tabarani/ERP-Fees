@@ -21,7 +21,11 @@ if (isActionAccessible($guid, $connection2, '/modules/ERP Fees/sync.php') == FAL
     require_once __DIR__.'/lib/db.php';
     require_once __DIR__.'/lib/ui.php';
 
-    $coreApi = __DIR__.'/../Accounting/lib/posting_api.php';
+    // Core module folder is "ERP Core" after the rename, "Accounting" before it.
+    $coreApi = __DIR__.'/../ERP Core/lib/posting_api.php';
+    if (!is_file($coreApi)) {
+        $coreApi = __DIR__.'/../Accounting/lib/posting_api.php';
+    }
     if (!is_file($coreApi)) {
         $page->addError(__('ERP Fees needs the Accounting core module (with lib/posting_api.php) installed.'));
         return;
